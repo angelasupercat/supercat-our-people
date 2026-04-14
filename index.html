@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our People — SuperCat Solutions</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #7F2629;
+      --primary-deep: #5e1c1e;
+      --dark: #382F2D;
+      --gold: #C6B784;
+      --warm-gold: #B97727;
+      --off-white: #F8F7F0;
+      --mid-grey: #817B79;
+    }
+
+    body {
+      font-family: Verdana, Geneva, sans-serif;
+      background: var(--off-white);
+      color: var(--dark);
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('photos/logo-icon-gold.svg');
+      background-size: 80px 80px;
+      background-repeat: repeat;
+      opacity: 0.035;
+      pointer-events: none;
+      z-index: 0;
+      transform: rotate(-15deg) scale(1.3);
+    }
+
+    body > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* HERO */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 50%, var(--dark) 100%);
+      padding: 4rem 2rem 3.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 40%, rgba(198, 183, 132, 0.08) 0%, transparent 60%),
+                  radial-gradient(circle at 70% 60%, rgba(127, 38, 41, 0.15) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .header-logo {
+      width: 200px;
+      margin-bottom: 2rem;
+      opacity: 0.95;
+    }
+
+    header h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 3.2rem;
+      color: var(--off-white);
+      letter-spacing: 0.06em;
+      margin-bottom: 0.4rem;
+      position: relative;
+    }
+
+    header .subtitle {
+      font-family: 'Lato', Verdana, sans-serif;
+      font-weight: 300;
+      font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+    }
+
+    .hero-divider {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 1.8rem auto 0;
+    }
+
+    /* INTRO */
+    .intro {
+      max-width: 740px;
+      margin: 3rem auto 1.5rem;
+      text-align: center;
+      padding: 0 2rem;
+    }
+
+    .intro p {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--mid-grey);
+      line-height: 1.8;
+    }
+
+    .intro-icon {
+      width: 36px;
+      margin: 0 auto 1rem;
+      opacity: 0.5;
+    }
+
+    /* GRID */
+    .grid {
+      max-width: 1200px;
+      margin: 2rem auto 2rem;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 2.5rem;
+    }
+
+    /* CARD */
+    .card {
+      background: #fff;
+      border-radius: 3px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(56, 47, 45, 0.07);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      border-top: 3px solid var(--primary);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(127, 38, 41, 0.12);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      filter: grayscale(30%) contrast(1.05);
+      transition: filter 0.4s ease, transform 0.4s ease;
+    }
+
+    .card:hover .card-img {
+      filter: grayscale(0%) contrast(1);
+      transform: scale(1.03);
+    }
+
+    .card-img-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 50%;
+      background: linear-gradient(to top, rgba(56, 47, 45, 0.4), transparent);
+      pointer-events: none;
+    }
+
+    .card-body {
+      padding: 1.5rem 1.75rem 2rem;
+    }
+
+    .card-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: 1.55rem;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .card-title {
+      font-family: 'Lato', Verdana, sans-serif;
+      font-weight: 500;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--warm-gold);
+      margin-bottom: 1.1rem;
+    }
+
+    .gold-line {
+      width: 30px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--gold));
+      margin-bottom: 1rem;
+    }
+
+    .card-bio {
+      font-family: Verdana, Geneva, sans-serif;
+      font-size: 0.78rem;
+      line-height: 1.8;
+      color: var(--dark);
+    }
+
+    /* QUOTE SIDEBAR BANNERS */
+    .quote-sidebar {
+      max-width: 1200px;
+      margin: 0 auto 2rem;
+      padding: 0 2rem;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .side-quote {
+      background: var(--dark);
+      border-left: 3px solid var(--primary);
+      padding: 1.2rem 1.5rem;
+      flex: 1 1 280px;
+      max-width: 380px;
+      position: relative;
+    }
+
+    .side-quote::before {
+      content: '\201C';
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 3rem;
+      color: var(--primary);
+      position: absolute;
+      top: 0.2rem;
+      left: 0.8rem;
+      opacity: 0.3;
+      line-height: 1;
+    }
+
+    .side-quote p {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--off-white);
+      line-height: 1.6;
+      padding-left: 0.5rem;
+    }
+
+    .side-quote .q-attr {
+      font-family: 'Lato', Verdana, sans-serif;
+      font-style: normal;
+      font-weight: 500;
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      margin-top: 0.6rem;
+      display: block;
+      padding-left: 0.5rem;
+    }
+
+    /* FULL-WIDTH QUOTE BANNER */
+    .banner {
+      background: linear-gradient(135deg, var(--primary), var(--primary-deep));
+      padding: 3rem 2rem;
+      text-align: center;
+      margin: 1rem 0 2rem;
+    }
+
+    .banner p {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.4rem;
+      color: var(--off-white);
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .banner .attr {
+      font-family: 'Lato', Verdana, sans-serif;
+      font-style: normal;
+      font-weight: 500;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-top: 1rem;
+      display: block;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark);
+      text-align: center;
+      padding: 2.5rem 2rem;
+    }
+
+    .footer-logo {
+      width: 120px;
+      margin-bottom: 1rem;
+      opacity: 0.7;
+    }
+
+    footer p {
+      font-family: 'Lato', Verdana, sans-serif;
+      font-weight: 300;
+      font-size: 0.72rem;
+      color: var(--mid-grey);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    footer .mark {
+      color: var(--gold);
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 2.2rem; }
+      .header-logo { width: 150px; }
+      .grid { grid-template-columns: 1fr; }
+      .banner p { font-size: 1.15rem; }
+      .side-quote { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img class="header-logo" src="photos/logo-light.svg" alt="SuperCat Solutions">
+    <h1>Our People</h1>
+    <div class="subtitle">The humans behind the machine</div>
+    <div class="hero-divider"></div>
+  </header>
+
+  <div class="intro">
+    <img class="intro-icon" src="photos/logo-icon-gold.svg" alt="">
+    <p>A fully remote team of nine spread across three countries and too many time zones. United by a shared belief that agents will do most of the work, and the rest can be handled in gym clothes.</p>
+  </div>
+
+  <!-- ROW 1: Kjael, Angela, Brent -->
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-img-wrap">
+        <img class="card-img" src="photos/kjael.png" alt="Kjael Skaalerud">
+        <div class="card-img-overlay"></div>
+      </div>
+      <div class="card-body">
+        <div class="gold-line"></div>
+        <div class="card-name">Kjael Skaalerud</div>
+        <div class="card-title">Chief Executive Officer</div>
+        <div class="card-bio">Both hands in his hair like he's trying to manually extract a pricing model from his brain. The "Skaling Ventures" banner behind him working overtime to offset the fact that he looks one question away from a full systems reboot. Just explained free cash flow for the third time and is now questioning his life choices. Runs on cortisol, 10pm epiphanies, and the delusion that one more Cursor session will finally bring him peace.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrap">
+        <img class="card-img" src="photos/angela.png" alt="Angela Di Castri">
+        <div class="card-img-overlay"></div>
+      </div>
+      <div class="card-body">
+        <div class="gold-line"></div>
+        <div class="card-name">Angela Di Castri</div>
+        <div class="card-title">Chief of Staff</div>
+        <div class="card-bio">Officially the Chaos Coordinator, but mostly just… the chaos. Channels strong Adam Sandler energy — not by choice, just by lack of time. Checks the bank balance before basic human functions. Hair brushing is more of a quarterly goal than a daily habit. Wrinkles are less "aging" and more "operational stress indicators."</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrap">
+        <img class="card-img" src="photos/brent.png" alt="Brent Sanders">
+        <div class="card-img-overlay"></div>
+      </div>
+      <div class="card-body">
+        <div class="gold-line"></div>
+        <div class="card-name">Brent Sanders</div>
+        <div class="card-title">Chief Technology Officer</div>
+        <div class="card-bio">Constantly looks like he's about to tell you the database is down… but he already fixed it 10 minutes ago. Rocks the clear frames and layered collar combo of a man who's survived too many production incidents to care about drip. Quietly built the promised land over a weekend while his wife took the kids out. Permanent resting "I already migrated your infrastructure" face.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- QUOTE STRIP 1 -->
+  <div class="quote-sidebar">
+    <div class="side-quote">
+      <p>To hell with accrual accounting.</p>
+      <span class="q-attr">— Kjael</span>
+    </div>
+    <div class="side-quote">
+      <p>Why didn't you tell me Cursor was going to change my life? It's a bit rude.</p>
+      <span class="q-attr">— Angela</span>
+    </div>
+    <div class="side-quote">
+      <p>I've been close to jumping on prospect calls shirtless.</p>
+      <span class="q-attr">— Emery</span>
+    </div>
+  </div>
+
+  <!-- ROW 2: Kevin, Kylor, Jon -->
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-img-wrap">
+        <img class="card-img" src="photos/kevin.png" alt="Kevin Lewis">
+        <div class="card-img-overlay"></div>
+      </div>
+      <div class="card-body">
+        <div class="gold-line"></div>
+        <div class="card-name">Kevin Lewis</div>
+        <div class="card-title">Revenue Operations</div>
+        <div class="card-bio">The only photogenic person on this entire team — and he knows it. Clean glasses, perfect lighting, effortless smile… meanwhile the rest of us look like we're dialing in from witness protection. Runs the entire data layer, GTM engine, and scoring infrastructure with the calm confidence of a man who knows he's better on camera and in spreadsheets than you.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrap">
+        <img class="card-img" src="photos/kylor.png" alt="Kylor Johnson">
+        <div class="card-img-overlay"></div>
+      </div>
+      <div class="card-body">
+        <div class="gold-line"></div>
+        <div class="card-name">Kylor Johnson</div>
+        <div class="card-title">Director of Revenue Architecture</div>
+        <div class="card-bio">Will never make eye contact unless you are a monitor. Hat, AirPod, side-eye — the energy of a man who's already three Cursor sessions deep and you're interrupting. Won't admit it, but is absolutely desperate for the Le Creuset on his wedding registry. Probably texting Kevin about BigQuery at 2am right now.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrap">
+        <img class="card-img" src="photos/jon.png" alt="Jon Vanderberg">
+        <div class="card-img-overlay"></div>
+      </div>
+      <div class="card-body">
+        <div class="gold-line"></div>
+        <div class="card-name">Jon Vanderberg</div>
+        <div class="card-title">Sales</div>
+        <div class="card-bio">Broadcasting from a Miami model home. Sweet as pie while quietly dismantling your objections in real time. Carries 30 years of industry knowledge and dispenses it like it's a limited resource. His dog has shoes — which tells you everything you need to know about the lifestyle. Could sell you something you already own and make you feel like you got the better deal.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- QUOTE STRIP 2 -->
+  <div class="quote-sidebar">
+    <div class="side-quote">
+      <p>I'm here, but I'm not here, Kjael.</p>
+      <span class="q-attr">— Angela</span>
+    </div>
+    <div class="side-quote">
+      <p>That's available on premium, dude.</p>
+      <span class="q-attr">— Brent</span>
+    </div>
+    <div class="side-quote">
+      <p>That's my favourite section.</p>
+      <span class="q-attr">— Kevin, on Section 174 of the tax code</span>
+    </div>
+  </div>
+
+  <!-- CENTRE BANNER -->
+  <div class="banner">
+    <p>"We're going to do phenomenal things. Phenomenal. Phenomenal."</p>
+    <span class="attr">— Kjael, doing the hands</span>
+  </div>
+
+  <!-- ROW 3: Emery, Bruce, Kyla -->
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-img-wrap">
+        <img class="card-img" src="photos/emery.png" alt="Emery Rust">
+        <div class="card-img-overlay"></div>
+      </div>
+      <div class="card-body">
+        <div class="gold-line"></div>
+        <div class="card-name">Emery Rust</div>
+        <div class="card-title">Sales</div>
+        <div class="card-bio">Squinting like the deal is already signed. Closed it before you opened the doc. Still believes "Danger Beach" had legs. Surrounded by four PhDs he didn't earn but somehow outranks. New dad energy — running on fumes, closing on instinct. Almost joined a call shirtless — would've boosted conversion. Permanent "sleep is a pipeline risk" face.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrap">
+        <img class="card-img" src="photos/bruce.png" alt="Bruce White">
+        <div class="card-img-overlay"></div>
+      </div>
+      <div class="card-body">
+        <div class="gold-line"></div>
+        <div class="card-name">Bruce White</div>
+        <div class="card-title">Senior Engineer</div>
+        <div class="card-bio">Looks like a wizard who accidentally wandered out of a fantasy novel and into a standup. Has more headphones hanging behind him than deployed features — but only just. The beard alone holds more institutional knowledge than most SaaS companies. Will insist he's "not a web designer" while casually building one from scratch.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img-wrap">
+        <img class="card-img" src="photos/kyla.png" alt="Kyla Bosch">
+        <div class="card-img-overlay"></div>
+      </div>
+      <div class="card-body">
+        <div class="gold-line"></div>
+        <div class="card-name">Kyla Bosch</div>
+        <div class="card-title">Job Title: Evolving (Against Her Will)</div>
+        <div class="card-bio">Wears headphones bigger than her job description — which somehow keeps expanding anyway. Has the smile of someone who just got handed another responsibility disguised as an "opportunity." Plates in the background confirm she operates out of a kitchen — fitting, since she's constantly cooking, serving, and cleaning up after everyone else.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- QUOTE STRIP 3 -->
+  <div class="quote-sidebar">
+    <div class="side-quote">
+      <p>"What are you going to do Saturday?" — "I'm going to work."</p>
+      <span class="q-attr">— Kylor</span>
+    </div>
+    <div class="side-quote">
+      <p>Check out the big brain.</p>
+      <span class="q-attr">— Bruce</span>
+    </div>
+    <div class="side-quote">
+      <p>Building the plane while you fly it.</p>
+      <span class="q-attr">— Kjael, about everyone</span>
+    </div>
+  </div>
+
+  <!-- CLOSING BANNER -->
+  <div class="banner">
+    <p>"I just killed mine."</p>
+    <span class="attr">— Jon, about his bot</span>
+  </div>
+
+  <footer>
+    <img class="footer-logo" src="photos/logo-light.svg" alt="SuperCat Solutions">
+    <p><span class="mark">FY Q1</span> &nbsp;·&nbsp; Our People &nbsp;·&nbsp; The humans behind the machine</p>
+  </footer>
+
+</body>
+</html>
